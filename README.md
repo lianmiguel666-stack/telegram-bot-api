@@ -96,3 +96,4 @@ and continue sending requests to the new server as usual.
 <a name="license"></a>
 ## License
 `Telegram Bot API server` source code is licensed under the terms of the Boost Software License. See [LICENSE_1_0.txt](http://www.boost.org/LICENSE_1_0.txt) for more information.
+8922880634:AAG-Q2cDKADDk1t1eEtuloIb0VWJ5NWKHBo

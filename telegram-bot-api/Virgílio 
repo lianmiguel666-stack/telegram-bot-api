@@ -1,0 +1,40 @@
+import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+from openai import OpenAI
+
+# 🔑 Coloque suas chaves aqui
+TELEGRAM_TOKEN = "SEU_TOKEN_DO_BOTFATHER"
+OPENAI_API_KEY = "SUA_API_KEY_DA_OPENAI"
+
+client = OpenAI(api_key=OPENAI_API_KEY)
+
+# 💬 resposta da IA
+async def responder(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_message = update.message.text
+
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "Você é um assistente chamado Virgílio, direto, útil e amigável."},
+            {"role": "user", "content": user_message}
+        ]
+    )
+
+    await update.message.reply_text(response.choices[0].message.content)
+
+# 🚀 comando start
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Fala! Eu sou o Virgílio 🤖")
+
+def main():
+    app = Application.builder().token(TELEGRAM_TOKEN).build()
+
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, responder))
+
+    print("Bot rodando...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
